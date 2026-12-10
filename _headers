@@ -9,3 +9,6 @@
 
 /favicon.ico
   Cache-Control: public, max-age=604800
+
+/hotels
+  X-Robots-Tag: noindex, nofollow
