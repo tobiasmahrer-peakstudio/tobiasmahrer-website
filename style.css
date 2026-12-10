@@ -537,3 +537,12 @@ footer{ margin-top:64px; }
   .float--web{ left:-8%; bottom:-18%; }
   .float--content{ right:3%; bottom:-14%; }
 }
+
+/* Hero: keine filter:drop-shadow auf bewegten Bildern (iOS/WebKit zeichnet sonst graue Rechtecke) */
+.float img{ filter:none; }
+.float--hotel img, .float--content img{ box-shadow:0 28px 40px -14px rgba(0,0,0,.5); }
+.float{ will-change:transform; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.hero__word{ position:relative; isolation:isolate; }
+.hero__word svg{ filter:none; }
+.hero__word::before{ content:''; position:absolute; inset:-30% -12%; z-index:-1; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(150,208,232,.30), rgba(150,208,232,0) 100%); }
