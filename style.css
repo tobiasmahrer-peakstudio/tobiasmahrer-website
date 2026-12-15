@@ -546,3 +546,6 @@ footer{ margin-top:64px; }
 .hero__word svg{ filter:none; }
 .hero__word::before{ content:''; position:absolute; inset:-30% -12%; z-index:-1; pointer-events:none;
   background:radial-gradient(closest-side, rgba(150,208,232,.30), rgba(150,208,232,0) 100%); }
+
+/* Korn nur im Hintergrund: hinter Inhalt, Bildern und Texten (statt darüber) */
+body::after{ z-index:-1; }
