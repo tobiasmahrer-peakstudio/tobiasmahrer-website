@@ -21,3 +21,6 @@
 
 /wohlgemuth/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/wohlgemuth/erklaervideo.mp4
+  Cache-Control: public, max-age=604800
