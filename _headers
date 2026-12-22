@@ -15,3 +15,9 @@
 
 /hotels
   X-Robots-Tag: noindex, nofollow
+
+/wohlgemuth
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/wohlgemuth/*
+  X-Robots-Tag: noindex, nofollow, noarchive
