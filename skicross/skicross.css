@@ -1,0 +1,70 @@
+/* Pitch-Seite Skicross-Weltcupteam: baut auf style.css der Website auf */
+.sx{ --rot:#FF6A55; }
+.sx h2{ font-size:clamp(28px, 4.4vw, 58px); margin-bottom:28px; max-width:20ch; text-wrap:balance; }
+.sx .intro{ margin:-8px 0 36px; max-width:54ch; }
+.sx h3{ font:900 clamp(18px, 1.6vw, 22px)/1.25 'Unbounded', sans-serif; letter-spacing:-.01em; }
+.nw{ white-space:nowrap; }
+.sx .small{ opacity:.88; }
+.sx .section{ padding-bottom:clamp(88px, 11vw, 150px); }
+
+.sx-hero{ position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding:140px var(--pad) 72px; }
+.sx-hero__bild{ position:absolute; inset:0; overflow:hidden; -webkit-mask-image:linear-gradient(#000 72%, transparent); mask-image:linear-gradient(#000 72%, transparent); }
+.sx-hero__bild img{ position:absolute; left:40%; width:90%; max-width:none; height:100%; object-fit:cover; object-position:46% 60%; }
+.sx-hero__bild::after{ content:''; position:absolute; inset:0; background:linear-gradient(90deg, #0B172C 40.5%, rgba(11,23,44,.55) 56%, rgba(11,23,44,.05) 76%), linear-gradient(rgba(11,23,44,.45), transparent 30%); }
+.sx-hero > :not(.sx-hero__bild){ position:relative; }
+.sx-hero h1{ font:900 clamp(38px, 7.6vw, 112px)/1 'Unbounded', sans-serif; letter-spacing:-.03em; }
+.sx-hero .small{ margin-top:28px; opacity:.85; }
+
+.sx-zahlen{ display:grid; grid-template-columns:repeat(3, 1fr); gap:clamp(24px, 4vw, 56px); margin-top:44px; }
+.sx-zahlen > div{ border-top:2px solid var(--text); padding-top:22px; }
+.sx-zahlen b{ display:block; font:900 clamp(40px, 5.6vw, 84px)/1 'Unbounded', sans-serif; letter-spacing:-.03em; margin-bottom:14px; }
+.sx-zahlen p{ max-width:30ch; }
+
+.sx-formate{ display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
+.sx-formate video{ width:100%; height:auto; aspect-ratio:9 / 16; object-fit:cover; border-radius:var(--radius); display:block; margin-bottom:20px; background:rgba(255,255,255,.05); }
+.sx-formate p{ margin-top:10px; font-size:17px; }
+.sx-formate .wann{ font-weight:700; color:var(--blue-light); }
+
+.sx-breit{ width:100%; height:clamp(260px, 44vw, 640px); object-fit:cover; border-radius:var(--radius); margin-bottom:clamp(40px, 6vw, 72px); }
+
+.sx-zeit{ list-style:none; display:grid; grid-template-columns:repeat(var(--n, 5), 1fr); gap:14px; }
+.sx-zeit li{ background:var(--glass); border:1px solid var(--line); border-radius:var(--radius); padding:22px; font-size:17px; }
+.sx-zeit small{ display:block; font-size:15px; font-weight:600; opacity:.85; margin-bottom:6px; }
+.sx-zeit h3{ margin-bottom:10px; font-size:clamp(17px, 1.35vw, 20px); hyphens:auto; }
+.sx-zeit strong{ display:block; margin-top:14px; }
+.sx-zeit .hoch{ background:#C22A1A; border-color:transparent; color:#fff; }
+.sx-zeit .hoch small{ opacity:1; }
+
+.sx-spalten{ display:grid; grid-template-columns:repeat(var(--n, 3), 1fr); gap:clamp(24px, 3vw, 44px); margin-top:52px; }
+.sx-spalten > div{ border-top:2px solid var(--text); padding-top:20px; }
+.sx-spalten p, .sx-spalten ul{ margin-top:12px; font-size:18px; }
+.sx-spalten ul{ padding-left:20px; }
+.sx-spalten li{ margin-top:8px; }
+
+.sx-ziel{ width:100%; border-collapse:collapse; margin-top:12px; font-size:18px; }
+.sx-ziel th{ text-align:left; font-size:15px; font-weight:600; opacity:.8; padding:8px 12px 8px 0; }
+.sx-ziel td{ border-top:1px solid var(--line); padding:14px 12px 14px 0; vertical-align:top; }
+.sx-ziel td:last-child{ font-weight:800; }
+
+.sx-faelle{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+.sx-faelle img{ width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:var(--radius); margin-bottom:20px; }
+.sx-faelle p{ margin-top:10px; font-size:17px; }
+.sx-faelle a{ display:inline-block; margin-top:14px; font-weight:700; border-bottom:2px solid currentColor; }
+
+.sx-quellen{ margin-top:56px; font-size:16px; }
+.sx-quellen summary{ cursor:pointer; font-weight:700; }
+.sx-quellen ul{ padding-left:20px; margin-top:16px; max-width:80ch; }
+.sx-quellen li{ margin-top:8px; }
+.sx-quellen a{ text-decoration:underline; text-underline-offset:3px; }
+
+@media (max-width:1100px){ .sx-formate{ grid-template-columns:repeat(2, 1fr); } .sx-zeit{ grid-template-columns:repeat(2, 1fr); } .sx-spalten{ grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:700px){
+  .sx-hero{ padding-bottom:48px; }
+  .sx-hero__bild{ bottom:32%; -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); }
+  .sx-hero__bild img{ left:0; width:100%; object-position:46% 50%; }
+  .sx-hero__bild::after{ background:linear-gradient(rgba(11,23,44,.4), rgba(11,23,44,.05) 30%, rgba(11,23,44,.75) 88%); }
+  .sx-zahlen, .sx-zeit, .sx-spalten, .sx-faelle{ grid-template-columns:1fr; }
+  .sx-formate{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 calc(var(--pad) * -1); padding:0 var(--pad); gap:14px; }
+  .sx-formate article{ flex:0 0 74%; scroll-snap-align:center; }
+  .sx .nav nav a:nth-child(n+4){ display:none; }
+}

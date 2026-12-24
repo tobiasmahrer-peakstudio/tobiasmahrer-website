@@ -24,3 +24,9 @@
 
 /wohlgemuth/erklaervideo-v2.mp4
   Cache-Control: public, max-age=604800
+
+/skicross
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/skicross/*
+  X-Robots-Tag: noindex, nofollow, noarchive
