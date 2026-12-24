@@ -64,7 +64,7 @@ document.querySelectorAll('video[data-end]').forEach(v => {
 });
 
 // gallery pages: click an image to see it large, arrows and Esc work
-const galleryImgs = [...document.querySelectorAll('.masonry img')];
+const galleryImgs = [...document.querySelectorAll('.masonry img, .sh-wall img')];
 if (galleryImgs.length) {
   const dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
@@ -85,3 +85,8 @@ if (galleryImgs.length) {
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
 }
+
+// case videos: only one may have sound; silent loops keep running, others pause
+const solo = [...document.querySelectorAll('video[data-solo]')];
+const only = v => { if (!v.muted && !v.paused) solo.forEach(o => { if (o !== v) { if (o.loop) o.muted = true; else o.pause(); } }); };
+solo.forEach(v => ['play', 'volumechange'].forEach(ev => v.addEventListener(ev, () => only(v))));

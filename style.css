@@ -549,3 +549,9 @@ footer{ margin-top:64px; }
 
 /* Korn nur im Hintergrund: hinter Inhalt, Bildern und Texten (statt darüber) */
 body::after{ z-index:-1; }
+
+/* Projekte: grosse Karte über die ganze Breite */
+.proj--full{ grid-column:1 / -1; height:clamp(320px, 40vw, 600px); }
+.proj--full b{ font-size:clamp(26px, 4vw, 56px); }
+.projects.is-filtered .proj--full{ grid-column:1 / -1; }
+@media (max-width:820px){ .proj--full{ height:420px; } .proj--full img{ object-position:74% 50%; } }
